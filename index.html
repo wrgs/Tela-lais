@@ -674,11 +674,159 @@
       </div>
     </section>
 
+    <!-- =================================================================== -->
+    <!-- ABA 4: ⚙️ CONFIGURAÇÕES                                             -->
+    <!-- =================================================================== -->
+    <section id="view-configuracoes" class="hidden space-y-4 panel-enter">
+
+      <!-- Cabeçalho da aba -->
+      <div class="bg-white rounded-3xl p-4 shadow-xs border border-slate-200/80 space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-extrabold text-[#1e3a5f]">⚙️ Configurações dos botões rápidos</h2>
+          <span id="cfg-sync-status" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 shrink-0">
+            Sincronizado
+          </span>
+        </div>
+        <p class="text-xs text-slate-500 leading-relaxed">
+          Personalize os atalhos que aparecem nas abas <strong>Registrar</strong> e <strong>Cronômetro</strong>.
+          As alterações são salvas neste aparelho e sincronizadas entre Pai e Mãe quando estão com o mesmo código da família e com internet.
+        </p>
+      </div>
+
+      <!-- Card 1: Vídeos mais assistidos -->
+      <div class="bg-white rounded-3xl p-4 shadow-xs border border-slate-200/80 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">
+            🎬 Vídeos mais assistidos
+          </h3>
+          <span id="cfg-favorite-count" class="text-[11px] font-bold text-slate-400 shrink-0">0 vídeos</span>
+        </div>
+
+        <p class="text-[11px] text-slate-400 leading-relaxed">
+          Remover um vídeo aqui <strong>não apaga</strong> os registros já feitos nem o histórico de autocompletar — apenas retira o botão rápido.
+        </p>
+
+        <div id="cfg-favorite-list" class="space-y-2">
+          <!-- Lista renderizada via JS -->
+        </div>
+
+        <div class="flex gap-2">
+          <input
+            type="text"
+            id="cfg-new-video"
+            maxlength="90"
+            autocomplete="off"
+            placeholder="Nome do novo desenho..."
+            onkeydown="if(event.key==='Enter'){event.preventDefault();cfgAddVideo();}"
+            class="flex-1 min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-900 placeholder:font-medium placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]/30"
+          />
+          <button
+            type="button"
+            onclick="cfgAddVideo()"
+            class="px-4 py-2.5 rounded-xl bg-[#1e3a5f] hover:bg-[#152a45] active:scale-95 text-white text-xs font-extrabold transition-all shrink-0"
+          >
+            + Adicionar
+          </button>
+        </div>
+
+        <div>
+          <span class="block text-[11px] font-bold text-slate-400 mb-2">
+            💡 Sugestões do histórico (toque para adicionar):
+          </span>
+          <div id="cfg-video-suggestions" class="flex flex-wrap gap-1.5">
+            <!-- Sugestões renderizadas via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Minutos mais utilizados -->
+      <div class="bg-white rounded-3xl p-4 shadow-xs border border-slate-200/80 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">
+            ⏱️ Minutos mais utilizados
+          </h3>
+          <span id="cfg-duration-count" class="text-[11px] font-bold text-slate-400 shrink-0">0 tempos</span>
+        </div>
+
+        <p class="text-[11px] text-slate-400 leading-relaxed">
+          Estes botões aparecem na aba Registrar. Aceita <strong>5</strong>, <strong>1,5</strong> ou <strong>1,30</strong> (1 minuto e 30 segundos). A lista é mantida em ordem crescente.
+        </p>
+
+        <div id="cfg-duration-list" class="flex flex-wrap gap-1.5">
+          <!-- Lista renderizada via JS -->
+        </div>
+
+        <div class="flex gap-2">
+          <input
+            type="text"
+            id="cfg-new-duration"
+            inputmode="decimal"
+            autocomplete="off"
+            placeholder="Ex.: 5 ou 1,30"
+            onkeydown="if(event.key==='Enter'){event.preventDefault();cfgAddDuration();}"
+            class="flex-1 min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-900 placeholder:font-medium placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]/30"
+          />
+          <button
+            type="button"
+            onclick="cfgAddDuration()"
+            class="px-4 py-2.5 rounded-xl bg-[#e86f51] hover:bg-[#d45a3c] active:scale-95 text-white text-xs font-extrabold transition-all shrink-0"
+          >
+            + Adicionar
+          </button>
+        </div>
+
+        <div>
+          <span class="block text-[11px] font-bold text-slate-400 mb-2">
+            💡 Tempos mais usados nos registros (toque para adicionar):
+          </span>
+          <div id="cfg-duration-suggestions" class="flex flex-wrap gap-1.5">
+            <!-- Sugestões renderizadas via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Família e sincronização -->
+      <div class="bg-white rounded-3xl p-4 shadow-xs border border-slate-200/80 space-y-3">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">
+          👨‍👩‍👧 Família e sincronização
+        </h3>
+        <p class="text-xs text-slate-500 leading-relaxed">
+          Código atual: <strong id="cfg-family-code-label" class="font-mono text-[#1e3a5f]">LAIS-HOME</strong>.
+          Cada código da família tem seus próprios vídeos favoritos e minutos rápidos. Sem internet, as alterações ficam salvas neste aparelho e são enviadas ao reconectar.
+        </p>
+        <button
+          type="button"
+          onclick="openFamilyCodeModal()"
+          class="w-full py-3 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-[0.98] text-slate-700 text-xs font-extrabold transition-all"
+        >
+          🔑 Alterar código da família
+        </button>
+      </div>
+
+      <!-- Card 4: Restaurar padrões -->
+      <div class="bg-white rounded-3xl p-4 shadow-xs border border-slate-200/80 space-y-3">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">
+          Restaurar
+        </h3>
+        <p class="text-xs text-slate-500 leading-relaxed">
+          Volta os vídeos e os minutos para a lista original do aplicativo. Os registros de TV não são afetados.
+        </p>
+        <button
+          type="button"
+          onclick="cfgRestoreDefaults()"
+          class="w-full py-3 rounded-xl bg-rose-50 hover:bg-rose-100 active:scale-[0.98] text-rose-600 border border-rose-200 text-xs font-extrabold transition-all"
+        >
+          ↺ Restaurar padrões originais
+        </button>
+      </div>
+
+    </section>
+
   </main>
 
   <!-- Barra de Navegação Inferior Fixa com 3 Abas -->
   <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200/90 safe-bottom-nav">
-    <div class="max-w-lg mx-auto grid grid-cols-3 pt-1.5 px-2">
+    <div class="max-w-lg mx-auto grid grid-cols-4 pt-1.5 px-2">
       <button
         type="button"
         id="nav-btn-registrar"
@@ -708,6 +856,16 @@
       >
         <span class="text-xl leading-none" aria-hidden="true">📊</span>
         <span class="text-[11px] font-extrabold mt-1">Relatórios</span>
+      </button>
+
+      <button
+        type="button"
+        id="nav-btn-configuracoes"
+        onclick="switchTab('configuracoes')"
+        class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-slate-600 transition-colors"
+      >
+        <span class="text-xl leading-none" aria-hidden="true">⚙️</span>
+        <span class="text-[11px] font-extrabold mt-1">Configurações</span>
       </button>
     </div>
   </nav>
@@ -760,9 +918,9 @@
     const db = getFirestore(app);
 
     // =========================================================================
-    // 2. CONSTANTES DOS 8 DESENHOS E 10 DURAÇÕES RÁPIDAS
+    // 2. PADRÕES DE CONFIGURAÇÃO (EDITÁVEIS NA ABA CONFIGURAÇÕES)
     // =========================================================================
-    const MOST_WATCHED_VIDEOS = [
+    const DEFAULT_FAVORITE_VIDEOS = [
       'Daniel o tigre',
       'Kipper',
       'Luna',
@@ -773,18 +931,11 @@
       'Bela e Luca',
     ];
 
-    const QUICK_DURATIONS = [
-      { label: '1m', value: 1 },
-      { label: '1,30m', value: 1.5 },
-      { label: '2m', value: 2 },
-      { label: '2,30m', value: 2.5 },
-      { label: '3m', value: 3 },
-      { label: '3,30m', value: 3.5 },
-      { label: '4m', value: 4 },
-      { label: '7m', value: 7 },
-      { label: '8m', value: 8 },
-      { label: '9m', value: 9 },
-    ];
+    // Valores numéricos em minutos (1.5 = 1min30s). O rótulo é gerado pela função formatQuickDurationLabel.
+    const DEFAULT_QUICK_DURATIONS = [1, 1.5, 2, 2.5, 3, 3.5, 4, 7, 8, 9];
+
+    const MAX_FAVORITE_VIDEOS = 20;
+    const MAX_QUICK_DURATIONS = 20;
 
     const STORAGE_KEYS = {
       FAMILY_CODE: 'tv_lais_family_code',
@@ -792,7 +943,88 @@
       TIMER: 'tv_lais_timer_state',
       CACHE_PREFIX: 'tv_lais_records_cache_',
       VIDEO_HISTORY_PREFIX: 'tv_lais_video_history_',
+      SETTINGS_PREFIX: 'tv_lais_settings_',
     };
+
+    function getSettingsKey(code) {
+      return `${STORAGE_KEYS.SETTINGS_PREFIX}${code}`;
+    }
+
+    function normalizeFavoriteVideos(input) {
+      const seen = new Set();
+      const out = [];
+      (Array.isArray(input) ? input : []).forEach((rawTitle) => {
+        const clean = String(rawTitle || '').trim().slice(0, 90);
+        if (!clean || clean === 'Vídeo sem título') return;
+        const key = normalizeSearchText(clean);
+        if (seen.has(key)) return;
+        seen.add(key);
+        out.push(clean);
+      });
+      return out.slice(0, MAX_FAVORITE_VIDEOS);
+    }
+
+    function normalizeQuickDurations(input) {
+      const seen = new Set();
+      const out = [];
+      (Array.isArray(input) ? input : []).forEach((rawValue) => {
+        const num = Number(rawValue);
+        if (!Number.isFinite(num) || num <= 0 || num > 600) return;
+        const rounded = Math.round(num * 10000) / 10000;
+        const key = rounded.toFixed(4);
+        if (seen.has(key)) return;
+        seen.add(key);
+        out.push(rounded);
+      });
+      return out.sort((a, b) => a - b).slice(0, MAX_QUICK_DURATIONS);
+    }
+
+    function formatQuickDurationLabel(value) {
+      const totalSeconds = Math.round((Number(value) || 0) * 60);
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      if (secs === 0) return `${mins}m`;
+      return `${mins},${String(secs).padStart(2, '0')}m`;
+    }
+
+    function loadSettingsFromLocal(code) {
+      const fallback = {
+        favoriteVideos: [...DEFAULT_FAVORITE_VIDEOS],
+        quickDurations: [...DEFAULT_QUICK_DURATIONS],
+        pending: false,
+        updatedAtMs: 0,
+      };
+      try {
+        const raw = localStorage.getItem(getSettingsKey(code));
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return fallback;
+        return {
+          favoriteVideos: normalizeFavoriteVideos(parsed.favoriteVideos),
+          quickDurations: normalizeQuickDurations(parsed.quickDurations),
+          pending: Boolean(parsed.pending),
+          updatedAtMs: Number(parsed.updatedAtMs) || 0,
+        };
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveSettingsToLocal(code, settings) {
+      try {
+        localStorage.setItem(
+          getSettingsKey(code),
+          JSON.stringify({
+            favoriteVideos: normalizeFavoriteVideos(settings.favoriteVideos),
+            quickDurations: normalizeQuickDurations(settings.quickDurations),
+            pending: Boolean(settings.pending),
+            updatedAtMs: Number(settings.updatedAtMs) || 0,
+          })
+        );
+      } catch (e) {
+        console.warn('Falha ao salvar configurações locais:', e);
+      }
+    }
 
     // =========================================================================
     // 3. UTILITÁRIOS DE DATA, MINUTOS/SEGUNDOS E SEGURANÇA HTML
@@ -905,6 +1137,11 @@
 
       records: [],
       cloudVideoTitles: [],
+      favoriteVideos: [...DEFAULT_FAVORITE_VIDEOS],
+      quickDurations: [...DEFAULT_QUICK_DURATIONS],
+      settingsPending: false,
+      settingsUpdatedAtMs: 0,
+      unsubSettings: null,
       cloudConnected: false,
       unsubRecords: null,
       unsubCatalog: null,
@@ -922,6 +1159,13 @@
       barChartInstance: null,
       parentChartInstance: null,
     };
+
+    // Carrega vídeos favoritos e minutos rápidos salvos neste aparelho (por código da família)
+    const _initialSettings = loadSettingsFromLocal(state.familyCode);
+    state.favoriteVideos = _initialSettings.favoriteVideos;
+    state.quickDurations = _initialSettings.quickDurations;
+    state.settingsPending = _initialSettings.pending;
+    state.settingsUpdatedAtMs = _initialSettings.updatedAtMs;
 
     // =========================================================================
     // 5. CATÁLOGO OCULTO SINCRONIZADO (NUVEM + LOCAL) E AUTOCOMPLETAR (3+ LETRAS)
@@ -1049,7 +1293,7 @@
         }
       });
 
-      MOST_WATCHED_VIDEOS.forEach((preset) => {
+      (state.favoriteVideos || []).forEach((preset) => {
         const key = normalizeSearchText(preset);
         if (!catalog.has(key)) {
           catalog.set(key, {
@@ -1297,6 +1541,7 @@
         await signInAnonymously(auth);
         connectFirestoreListener();
         flushOfflineQueue();
+        flushPendingSettings();
       } catch (authErr) {
         console.warn('Aviso na autenticação anônima:', authErr?.code || authErr);
       }
@@ -1318,9 +1563,14 @@
         state.unsubCatalog();
         state.unsubCatalog = null;
       }
+      if (state.unsubSettings) {
+        state.unsubSettings();
+        state.unsubSettings = null;
+      }
 
       const code = state.familyCode;
       state.records = loadRecordsFromLocalCache(code);
+      applyLocalSettings(code);
       renderAll();
 
       const registrosCol = collection(db, 'tv_families', code, 'registros');
@@ -1370,6 +1620,37 @@
         },
         (err) => {
           console.warn('Aviso ao ler catálogo de vídeos na nuvem:', err?.code || err);
+        }
+      );
+
+      const settingsDoc = doc(db, 'tv_families', code, 'configuracoes', 'preferencias');
+      state.unsubSettings = onSnapshot(
+        settingsDoc,
+        (snapshot) => {
+          if (!snapshot.exists()) {
+            if (state.settingsPending) flushPendingSettings();
+            return;
+          }
+          const data = snapshot.data() || {};
+          const cloudUpdatedAtMs = Number(data.atualizadoEmMs) || 0;
+          // Se há alteração local ainda não enviada e mais recente, ela prevalece (será enviada por flushPendingSettings)
+          if (state.settingsPending && state.settingsUpdatedAtMs > cloudUpdatedAtMs) {
+            return;
+          }
+          state.favoriteVideos = normalizeFavoriteVideos(data.videosFavoritos);
+          state.quickDurations = normalizeQuickDurations(data.duracoesRapidas);
+          state.settingsUpdatedAtMs = cloudUpdatedAtMs;
+          state.settingsPending = false;
+          saveSettingsToLocal(code, {
+            favoriteVideos: state.favoriteVideos,
+            quickDurations: state.quickDurations,
+            pending: false,
+            updatedAtMs: state.settingsUpdatedAtMs,
+          });
+          renderAll();
+        },
+        (err) => {
+          console.warn('Aviso ao ler configurações na nuvem (valem as locais):', err?.code || err);
         }
       );
     }
@@ -1458,6 +1739,313 @@
     }
 
     // =========================================================================
+    // 6B. ABA ⚙️ CONFIGURAÇÕES (VÍDEOS FAVORITOS + MINUTOS RÁPIDOS)
+    // =========================================================================
+    function applyLocalSettings(code) {
+      const loaded = loadSettingsFromLocal(code);
+      state.favoriteVideos = loaded.favoriteVideos;
+      state.quickDurations = loaded.quickDurations;
+      state.settingsPending = loaded.pending;
+      state.settingsUpdatedAtMs = loaded.updatedAtMs;
+    }
+
+    function persistSettingsChange() {
+      state.favoriteVideos = normalizeFavoriteVideos(state.favoriteVideos);
+      state.quickDurations = normalizeQuickDurations(state.quickDurations);
+      state.settingsUpdatedAtMs = Date.now();
+      state.settingsPending = true;
+      saveSettingsToLocal(state.familyCode, {
+        favoriteVideos: state.favoriteVideos,
+        quickDurations: state.quickDurations,
+        pending: true,
+        updatedAtMs: state.settingsUpdatedAtMs,
+      });
+      renderVideoSuggestionChips();
+      renderQuickMinutesButtons();
+      renderSettingsUI();
+      flushPendingSettings();
+    }
+
+    async function flushPendingSettings() {
+      if (!state.settingsPending || !navigator.onLine) return;
+      const code = state.familyCode;
+      try {
+        await setDoc(
+          doc(db, 'tv_families', code, 'configuracoes', 'preferencias'),
+          {
+            videosFavoritos: state.favoriteVideos,
+            duracoesRapidas: state.quickDurations,
+            atualizadoEmMs: state.settingsUpdatedAtMs,
+            atualizadoEm: serverTimestamp(),
+          },
+          { merge: true }
+        );
+        state.settingsPending = false;
+        saveSettingsToLocal(code, {
+          favoriteVideos: state.favoriteVideos,
+          quickDurations: state.quickDurations,
+          pending: false,
+          updatedAtMs: state.settingsUpdatedAtMs,
+        });
+        renderSettingsUI();
+      } catch (err) {
+        console.warn('Configurações mantidas só neste aparelho (serão enviadas ao reconectar):', err?.code || err);
+        renderSettingsUI();
+      }
+    }
+
+    window.cfgAddVideo = function () {
+      const input = document.getElementById('cfg-new-video');
+      const title = (input?.value || '').trim();
+      if (!title) {
+        showToast('Digite o nome do desenho que deseja adicionar.', '🎬');
+        input?.focus();
+        return;
+      }
+      const norm = normalizeSearchText(title);
+      if (state.favoriteVideos.some((t) => normalizeSearchText(t) === norm)) {
+        showToast(`"${title}" já está nos vídeos mais assistidos.`, '⚠️');
+        return;
+      }
+      if (state.favoriteVideos.length >= MAX_FAVORITE_VIDEOS) {
+        showToast(`Limite de ${MAX_FAVORITE_VIDEOS} vídeos favoritos. Remova um antes de adicionar outro.`, '⚠️');
+        return;
+      }
+      state.favoriteVideos = [...state.favoriteVideos, title];
+      persistSettingsChange();
+      input.value = '';
+      showToast(`"${title}" adicionado aos vídeos mais assistidos!`, '🎬');
+    };
+
+    window.cfgAddSuggestedVideoFromEl = function (btnEl) {
+      const title = btnEl.getAttribute('data-video-title') || '';
+      const input = document.getElementById('cfg-new-video');
+      if (input) input.value = title;
+      cfgAddVideo();
+    };
+
+    window.cfgRemoveVideo = function (index) {
+      const title = state.favoriteVideos[index];
+      if (title === undefined) return;
+      state.favoriteVideos = state.favoriteVideos.filter((_, i) => i !== index);
+      persistSettingsChange();
+      showToast(`"${title}" removido dos atalhos (os registros continuam salvos).`, '🗑️');
+    };
+
+    window.cfgAddDuration = function () {
+      const input = document.getElementById('cfg-new-duration');
+      const parsed = parseMinutesInput(input?.value);
+      if (!Number.isFinite(parsed) || parsed <= 0) {
+        showToast('Informe um tempo válido (ex.: 5, 1,5 ou 1,30).', '⏱️');
+        input?.focus();
+        return;
+      }
+      if (parsed > 600) {
+        showToast('Use no máximo 600 minutos (10h) por botão rápido.', '⚠️');
+        return;
+      }
+      if (state.quickDurations.some((v) => Math.abs(v - parsed) < 0.001)) {
+        showToast(`${formatQuickDurationLabel(parsed)} já está nos minutos mais utilizados.`, '⚠️');
+        return;
+      }
+      if (state.quickDurations.length >= MAX_QUICK_DURATIONS) {
+        showToast(`Limite de ${MAX_QUICK_DURATIONS} tempos rápidos. Remova um antes de adicionar outro.`, '⚠️');
+        return;
+      }
+      state.quickDurations = [...state.quickDurations, parsed];
+      persistSettingsChange();
+      input.value = '';
+      showToast(`${formatQuickDurationLabel(parsed)} adicionado aos minutos mais utilizados!`, '⏱️');
+    };
+
+    window.cfgAddSuggestedDurationFromEl = function (btnEl) {
+      const parsed = parseMinutesInput(btnEl.getAttribute('data-duration-value') || '');
+      if (!Number.isFinite(parsed) || parsed <= 0) return;
+      if (state.quickDurations.some((v) => Math.abs(v - parsed) < 0.001)) {
+        showToast(`${formatQuickDurationLabel(parsed)} já está nos minutos mais utilizados.`, '⚠️');
+        return;
+      }
+      if (state.quickDurations.length >= MAX_QUICK_DURATIONS) {
+        showToast(`Limite de ${MAX_QUICK_DURATIONS} tempos rápidos. Remova um antes de adicionar outro.`, '⚠️');
+        return;
+      }
+      state.quickDurations = [...state.quickDurations, parsed];
+      persistSettingsChange();
+      showToast(`${formatQuickDurationLabel(parsed)} adicionado aos minutos mais utilizados!`, '⏱️');
+    };
+
+    window.cfgRemoveDuration = function (index) {
+      const value = state.quickDurations[index];
+      if (value === undefined) return;
+      state.quickDurations = state.quickDurations.filter((_, i) => i !== index);
+      persistSettingsChange();
+      showToast(`${formatQuickDurationLabel(value)} removido dos minutos mais utilizados.`, '🗑️');
+    };
+
+    window.cfgRestoreDefaults = function () {
+      openModal({
+        title: 'Restaurar padrões originais?',
+        bodyHtml: `<p>Os vídeos mais assistidos e os minutos rápidos voltarão à lista original do aplicativo. Os <strong>registros de TV não serão afetados</strong>.</p>`,
+        actions: [
+          {
+            label: 'Cancelar',
+            className: 'px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600',
+          },
+          {
+            label: 'Restaurar',
+            className: 'px-4 py-2.5 rounded-xl text-xs font-bold bg-rose-600 text-white',
+            onClick: () => {
+              state.favoriteVideos = [...DEFAULT_FAVORITE_VIDEOS];
+              state.quickDurations = [...DEFAULT_QUICK_DURATIONS];
+              persistSettingsChange();
+              showToast('Configurações restauradas para os padrões originais.', '↺');
+            },
+          },
+        ],
+      });
+    };
+
+    function renderSettingsUI() {
+      const syncPill = document.getElementById('cfg-sync-status');
+      if (syncPill) {
+        if (state.settingsPending) {
+          syncPill.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200 shrink-0';
+          syncPill.textContent = navigator.onLine ? '🟡 Enviando...' : '🟠 Só neste aparelho (offline)';
+        } else if (state.cloudConnected) {
+          syncPill.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200 shrink-0';
+          syncPill.textContent = '🟢 Sincronizado';
+        } else {
+          syncPill.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 shrink-0';
+          syncPill.textContent = 'Neste aparelho';
+        }
+      }
+
+      const familyLabel = document.getElementById('cfg-family-code-label');
+      if (familyLabel) familyLabel.textContent = state.familyCode;
+
+      // --- Lista de vídeos favoritos ---
+      const favList = document.getElementById('cfg-favorite-list');
+      const favCount = document.getElementById('cfg-favorite-count');
+      if (favCount) {
+        favCount.textContent = state.favoriteVideos.length === 1 ? '1 vídeo' : `${state.favoriteVideos.length} vídeos`;
+      }
+      if (favList) {
+        favList.innerHTML =
+          state.favoriteVideos.length === 0
+            ? `<p class="text-xs text-slate-400 text-center py-3 border border-dashed border-slate-200 rounded-2xl">Nenhum vídeo favorito. Adicione um desenho abaixo.</p>`
+            : state.favoriteVideos
+                .map(
+                  (title, idx) => `
+                    <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200/80 rounded-2xl px-3.5 py-2.5">
+                      <span class="flex items-center gap-2 min-w-0">
+                        <span class="text-sm shrink-0">🎬</span>
+                        <span class="text-sm font-bold text-slate-800 truncate">${escapeHtml(title)}</span>
+                      </span>
+                      <button
+                        type="button"
+                        onclick="cfgRemoveVideo(${idx})"
+                        class="w-8 h-8 rounded-lg bg-white hover:bg-rose-50 text-slate-400 hover:text-rose-600 border border-slate-200 flex items-center justify-center text-xs font-extrabold shrink-0 transition-colors"
+                        title="Remover dos atalhos"
+                        aria-label="Remover ${escapeHtml(title)} dos atalhos"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  `
+                )
+                .join('');
+      }
+
+      // --- Sugestões de vídeos do histórico ---
+      const videoSugWrap = document.getElementById('cfg-video-suggestions');
+      if (videoSugWrap) {
+        const favKeys = new Set(state.favoriteVideos.map((t) => normalizeSearchText(t)));
+        const suggestions = getAllKnownVideoTitles()
+          .filter((item) => !favKeys.has(normalizeSearchText(item.title)))
+          .slice(0, 8);
+        videoSugWrap.innerHTML =
+          suggestions.length === 0
+            ? `<span class="text-[11px] text-slate-400">Nenhuma sugestão nova no histórico.</span>`
+            : suggestions
+                .map(
+                  (item) => `
+                    <button
+                      type="button"
+                      data-video-title="${escapeHtml(item.title)}"
+                      onclick="cfgAddSuggestedVideoFromEl(this)"
+                      class="px-2.5 py-1.5 rounded-xl border text-xs font-bold active:scale-95 transition-all bg-slate-100 hover:bg-[#fdf1ee] text-[#1e3a5f] border-slate-200"
+                    >
+                      + 🎬 ${escapeHtml(item.title)}
+                    </button>
+                  `
+                )
+                .join('');
+      }
+
+      // --- Lista de minutos rápidos ---
+      const durList = document.getElementById('cfg-duration-list');
+      const durCount = document.getElementById('cfg-duration-count');
+      if (durCount) {
+        durCount.textContent =
+          state.quickDurations.length === 1 ? '1 tempo' : `${state.quickDurations.length} tempos`;
+      }
+      if (durList) {
+        durList.innerHTML =
+          state.quickDurations.length === 0
+            ? `<span class="text-[11px] text-slate-400">Nenhum tempo rápido. Adicione um tempo abaixo.</span>`
+            : state.quickDurations
+                .map(
+                  (value, idx) => `
+                    <span class="inline-flex items-center gap-1.5 pl-3 pr-1.5 py-1.5 rounded-xl bg-[#1e3a5f]/8 border border-[#1e3a5f]/15 text-[#1e3a5f] text-xs font-extrabold">
+                      ${escapeHtml(formatQuickDurationLabel(value))}
+                      <button
+                        type="button"
+                        onclick="cfgRemoveDuration(${idx})"
+                        class="w-5 h-5 rounded-md bg-white/80 hover:bg-rose-50 text-slate-400 hover:text-rose-600 flex items-center justify-center text-[10px] font-extrabold transition-colors"
+                        title="Remover tempo rápido"
+                        aria-label="Remover ${escapeHtml(formatQuickDurationLabel(value))} dos tempos rápidos"
+                      >
+                        ✕
+                      </button>
+                    </span>
+                  `
+                )
+                .join('');
+      }
+
+      // --- Sugestões de tempos mais usados nos registros ---
+      const durSugWrap = document.getElementById('cfg-duration-suggestions');
+      if (durSugWrap) {
+        const freq = new Map();
+        state.records.forEach((rec) => {
+          const v = Math.round((Number(rec.minutos) || 0) * 10000) / 10000;
+          if (v > 0) freq.set(v, (freq.get(v) || 0) + 1);
+        });
+        const suggestions = Array.from(freq.entries())
+          .filter(([v]) => !state.quickDurations.some((q) => Math.abs(q - v) < 0.001))
+          .sort((a, b) => b[1] - a[1] || a[0] - b[0])
+          .slice(0, 8);
+        durSugWrap.innerHTML =
+          suggestions.length === 0
+            ? `<span class="text-[11px] text-slate-400">Nenhuma sugestão nova nos registros.</span>`
+            : suggestions
+                .map(
+                  ([v, count]) => `
+                    <button
+                      type="button"
+                      data-duration-value="${v}"
+                      onclick="cfgAddSuggestedDurationFromEl(this)"
+                      class="px-2.5 py-1.5 rounded-xl border text-xs font-bold active:scale-95 transition-all bg-slate-100 hover:bg-[#fdf1ee] text-[#1e3a5f] border-slate-200"
+                    >
+                      + ${escapeHtml(formatQuickDurationLabel(v))} <span class="text-slate-400">(${count}x)</span>
+                    </button>
+                  `
+                )
+                .join('');
+      }
+    }
+
+    // =========================================================================
     // 7. PERFIL DO CELULAR (PAI / MÃE), CÓDIGO DA FAMÍLIA E NAVEGAÇÃO
     // =========================================================================
     window.setProfile = function (role) {
@@ -1524,6 +2112,8 @@
               state.familyCode = sanitized;
               localStorage.setItem(STORAGE_KEYS.FAMILY_CODE, sanitized);
               document.getElementById('header-family-code').textContent = sanitized;
+              applyLocalSettings(sanitized);
+              renderAll();
               setSyncStatus('connecting');
               connectFirestoreListener();
               showToast(`Sincronizando código: ${sanitized}`, '🔑');
@@ -1536,7 +2126,7 @@
     window.switchTab = function (tabName) {
       state.activeTab = tabName;
       hideAllVideoAutocompletes();
-      const tabs = ['registrar', 'cronometro', 'relatorios'];
+      const tabs = ['registrar', 'cronometro', 'relatorios', 'configuracoes'];
       tabs.forEach((t) => {
         const view = document.getElementById(`view-${t}`);
         const navBtn = document.getElementById(`nav-btn-${t}`);
@@ -1553,6 +2143,9 @@
 
       if (tabName === 'relatorios') {
         renderReports();
+      }
+      if (tabName === 'configuracoes') {
+        renderSettingsUI();
       }
     };
 
@@ -1635,48 +2228,69 @@
       input.focus();
     };
 
+    window.selectVideoTitleFromEl = function (btnEl) {
+      selectVideoTitle(btnEl.getAttribute('data-video-title') || '');
+    };
+
+    window.selectSwVideoTitleFromEl = function (btnEl) {
+      selectSwVideoTitle(btnEl.getAttribute('data-video-title') || '');
+    };
+
     function renderVideoSuggestionChips() {
       const regWrap = document.getElementById('reg-video-suggestions');
       const swWrap = document.getElementById('sw-video-suggestions');
       const currentRegVal = (document.getElementById('reg-video-input')?.value || '').trim().toLowerCase();
       const currentSwVal = (document.getElementById('sw-video-input')?.value || '').trim().toLowerCase();
+      const favorites = state.favoriteVideos || [];
 
       if (regWrap) {
-        regWrap.innerHTML = MOST_WATCHED_VIDEOS.map((title) => {
-          const isSelected = currentRegVal === title.toLowerCase();
-          return `
-            <button
-              type="button"
-              onclick="selectVideoTitle('${escapeHtml(title)}')"
-              class="px-3 py-2 rounded-xl border text-xs font-extrabold active:scale-95 transition-all ${
-                isSelected
-                  ? 'bg-[#1e3a5f] text-white border-[#1e3a5f] shadow-xs'
-                  : 'bg-[#fdf1ee] hover:bg-[#fae2dc] text-[#1e3a5f] border-[#e86f51]/25'
-              }"
-            >
-              🎬 ${escapeHtml(title)}
-            </button>
-          `;
-        }).join('');
+        regWrap.innerHTML =
+          favorites.length === 0
+            ? `<span class="text-[11px] text-slate-400">Nenhum vídeo favorito. Adicione em ⚙️ Configurações.</span>`
+            : favorites
+                .map((title) => {
+                  const isSelected = currentRegVal === title.toLowerCase();
+                  return `
+                    <button
+                      type="button"
+                      data-video-title="${escapeHtml(title)}"
+                      onclick="selectVideoTitleFromEl(this)"
+                      class="px-3 py-2 rounded-xl border text-xs font-extrabold active:scale-95 transition-all ${
+                        isSelected
+                          ? 'bg-[#1e3a5f] text-white border-[#1e3a5f] shadow-xs'
+                          : 'bg-[#fdf1ee] hover:bg-[#fae2dc] text-[#1e3a5f] border-[#e86f51]/25'
+                      }"
+                    >
+                      🎬 ${escapeHtml(title)}
+                    </button>
+                  `;
+                })
+                .join('');
       }
 
       if (swWrap) {
-        swWrap.innerHTML = MOST_WATCHED_VIDEOS.map((title) => {
-          const isSelected = currentSwVal === title.toLowerCase();
-          return `
-            <button
-              type="button"
-              onclick="selectSwVideoTitle('${escapeHtml(title)}')"
-              class="px-2.5 py-1.5 rounded-xl border text-xs font-bold active:scale-95 transition-all ${
-                isSelected
-                  ? 'bg-[#1e3a5f] text-white border-[#1e3a5f] shadow-xs'
-                  : 'bg-slate-100 hover:bg-[#fdf1ee] text-[#1e3a5f] border-slate-200'
-              }"
-            >
-              🎬 ${escapeHtml(title)}
-            </button>
-          `;
-        }).join('');
+        swWrap.innerHTML =
+          favorites.length === 0
+            ? `<span class="text-[11px] text-slate-400">Nenhum vídeo favorito. Adicione em ⚙️ Configurações.</span>`
+            : favorites
+                .map((title) => {
+                  const isSelected = currentSwVal === title.toLowerCase();
+                  return `
+                    <button
+                      type="button"
+                      data-video-title="${escapeHtml(title)}"
+                      onclick="selectSwVideoTitleFromEl(this)"
+                      class="px-2.5 py-1.5 rounded-xl border text-xs font-bold active:scale-95 transition-all ${
+                        isSelected
+                          ? 'bg-[#1e3a5f] text-white border-[#1e3a5f] shadow-xs'
+                          : 'bg-slate-100 hover:bg-[#fdf1ee] text-[#1e3a5f] border-slate-200'
+                      }"
+                    >
+                      🎬 ${escapeHtml(title)}
+                    </button>
+                  `;
+                })
+                .join('');
       }
     }
 
@@ -1698,23 +2312,29 @@
       if (!grid) return;
 
       const currentVal = parseMinutesInput(document.getElementById('reg-minutes-input')?.value);
+      const durations = state.quickDurations || [];
 
-      grid.innerHTML = QUICK_DURATIONS.map((item) => {
-        const isSelected = Number.isFinite(currentVal) && Math.abs(currentVal - item.value) < 0.001;
-        return `
-          <button
-            type="button"
-            onclick="selectQuickDuration(${item.value})"
-            class="py-2.5 px-1 rounded-xl border text-xs font-extrabold active:scale-95 transition-all ${
-              isSelected
-                ? 'bg-[#e86f51] text-white border-[#e86f51] shadow-xs'
-                : 'bg-[#1e3a5f]/8 hover:bg-[#1e3a5f]/15 text-[#1e3a5f] border-[#1e3a5f]/15'
-            }"
-          >
-            ${escapeHtml(item.label)}
-          </button>
-        `;
-      }).join('');
+      grid.innerHTML =
+        durations.length === 0
+          ? `<p class="col-span-5 text-[11px] text-slate-400 text-center py-1">Nenhum tempo rápido. Adicione em ⚙️ Configurações.</p>`
+          : durations
+              .map((value) => {
+                const isSelected = Number.isFinite(currentVal) && Math.abs(currentVal - value) < 0.001;
+                return `
+                  <button
+                    type="button"
+                    onclick="selectQuickDuration(${value})"
+                    class="py-2.5 px-1 rounded-xl border text-xs font-extrabold active:scale-95 transition-all ${
+                      isSelected
+                        ? 'bg-[#e86f51] text-white border-[#e86f51] shadow-xs'
+                        : 'bg-[#1e3a5f]/8 hover:bg-[#1e3a5f]/15 text-[#1e3a5f] border-[#1e3a5f]/15'
+                    }"
+                  >
+                    ${escapeHtml(formatQuickDurationLabel(value))}
+                  </button>
+                `;
+              })
+              .join('');
     }
 
     window.selectQuickDuration = function (mins) {
@@ -2568,6 +3188,10 @@
         exportedAt: new Date().toISOString(),
         familyCode: state.familyCode,
         registros: state.records.map(({ _createdMs, pending, ...clean }) => clean),
+        configuracoes: {
+          videosFavoritos: state.favoriteVideos,
+          duracoesRapidas: state.quickDurations,
+        },
       };
 
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -2631,6 +3255,7 @@
       renderDailyRecords();
       renderVideoSuggestionChips();
       renderQuickMinutesButtons();
+      renderSettingsUI();
       if (state.activeTab === 'relatorios') {
         renderReports();
       }
@@ -2642,6 +3267,7 @@
       syncDateUI();
       renderVideoSuggestionChips();
       renderQuickMinutesButtons();
+      renderSettingsUI();
       restoreTimerFromStorage();
       renderAll();
       initCloudSync();
@@ -2649,6 +3275,7 @@
       // Reenvia automaticamente os registros offline assim que a internet voltar
       window.addEventListener('online', () => {
         flushOfflineQueue();
+        flushPendingSettings();
       });
 
       document.addEventListener('visibilitychange', () => {
